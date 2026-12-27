@@ -23,7 +23,7 @@ jobs:
             - name: Run tests
               run: npm test         
     deploy:
-        if: ${{contains(github.ref, 'main') }}
+        if: ${{contains(github.ref, 'maijn') }}
         needs: test
         runs-on: ubuntu-latest
         steps:
