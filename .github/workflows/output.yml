@@ -5,7 +5,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Manually clone repo
-              run: git clone ${{github.repositoryUrl}}
+              run: git clone https://${{github.token}}@github.com/${{github.repository}}.git
             - name: List workspace
               run: ls ${{github.workspace}}
             - name: Output Github context
