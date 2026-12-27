@@ -4,9 +4,10 @@ jobs:
     info:
         runs-on: ubuntu-latest
         steps:
+            # Aware I can just use the checkout action, but this is for experimentation
             - name: Manually clone repo
               run: git clone https://${{github.token}}@github.com/${{github.repository}}.git
             - name: List workspace
-              run: ls ${{github.workspace}}
+              run: ls ${{github.workspace}}/${{github.event.repository.name}}
             - name: Output Github context
               run: echo "${{ toJson(github)}}" # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
