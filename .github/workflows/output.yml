@@ -4,5 +4,9 @@ jobs:
     info:
         runs-on: ubuntu-latest
         steps:
+            - name: Manually clone repo
+              run: git clone ${{github.repositoryUrl}}
+            - name: List workspace
+              run: ls ${{github.workspace}}
             - name: Output Github context
               run: echo "${{ toJson(github)}}" # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
